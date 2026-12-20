@@ -1,12 +1,11 @@
-FROM python:3-alpine as builder
+FROM python:3-alpine AS builder
 
 WORKDIR /app
 
-ARG RADICALE_VERSION=3.2.2
+ARG RADICALE_VERSION=3.9.3
 
 RUN apk add --no-cache alpine-sdk libffi-dev
 RUN pip install --user radicale[bcrypt]==$RADICALE_VERSION
-
 
 FROM python:3-alpine
 
